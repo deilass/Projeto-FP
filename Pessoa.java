@@ -3,4 +3,10 @@ public class Pessoa{
     private int andarOrigem;
     private int andarDestino;
     private int tempoEspera;
-}
+
+    public Pessoa(int id, int anfdarOrigem, int andarDestino, int tempoEspera){
+        this.id = id;
+        this.andarOrigem = andarOrigem;
+        this.andarDestino = andarDestino;
+        this.tempoEspera = 0;
+    }

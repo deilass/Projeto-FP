@@ -10,4 +10,13 @@ public class Elevador {
     private ArrayList<Pessoa> passageiros;
     private int capacidade;
     private int viagens;
+
+    public void elevador(int andarAtual){
+        this.capacidade=6;
+        this.viagens=0;
+        if(andarAtual==0){
+            
+        }
+    }
+    
 }
