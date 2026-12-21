@@ -25,4 +25,9 @@ public class Pessoa{
     public void incrementarTempoEspera(){
         tempoEspera++;
     }
+
+    public String toString(){
+        return String.format("Pessoa %d | Origem: %d | Destino: %d | Espera: %d",
+                id, andarOrigem, andarDestino, tempoEspera);
+    }
 }
