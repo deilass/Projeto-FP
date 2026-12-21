@@ -7,14 +7,39 @@ public class Andar{
 
     public Andar(int numero){
         this.numero = numero;
-        fila = new ArrayList<Pessoa>;
+        fila = new ArrayList<Pessoa>();
     }
 
-    public void addFila(Pessoa pessoa){
+    //adiciona pessoas à fila
+    public void addPessoa(Pessoa pessoa){
         fila.add(pessoa);
     }
 
-    public void removeFila(Pessoa pessoa){
+    //remove pessoas da fila
+    public void removePessoa(Pessoa pessoa){
         fila.remove(pessoa);
+    }
+
+    //indica o número do andar
+    public int getNumero(){
+        return numero;
+    }
+
+    //indica os elementos da fila
+    public ArrayList<Pessoa> getFila(){
+        return fila;
+    }
+
+    //verifica se a fila está vazia
+    public boolean isFilaEmpty(){
+        if(fila.isEmpty()){
+            return true;
+        }
+        return false;
+    }
+
+    //indica a quantidade de pessoas na fila
+    public int getNumeroPessoa(){
+        return fila.size();
     }
 }

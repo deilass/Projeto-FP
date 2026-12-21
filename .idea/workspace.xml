@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="35d83073-2a59-4de1-b55d-811226847b36" name="Changes" comment="" />
+    <list default="true" id="be78a6c3-c8ca-4f8b-802c-b0033a5cc2a5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -11,10 +11,10 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5,
+  "associatedIndex": 4,
   "fromUser": false
 }]]></component>
-  <component name="ProjectId" id="3NmuvcLKedTUPH08Coy8JEACVuY" />
+  <component name="ProjectId" id="3Nmu7WuVxulerJfEBuoj6Rt3Sa0" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -27,12 +27,17 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/gcard/OneDrive/Documentos/GitHub/Projeto-FP",
-    "nodejs_package_manager_path": "npm"
+    "last_opened_file_path": "C:/Users/gonca/Documents/GitHub/Projeto-FP",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": ""
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\gonca\Documents\GitHub\Projeto-FP" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -43,11 +48,11 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="35d83073-2a59-4de1-b55d-811226847b36" name="Changes" comment="" />
-      <created>1797864795694</created>
+      <changelist id="be78a6c3-c8ca-4f8b-802c-b0033a5cc2a5" name="Changes" comment="" />
+      <created>1797864397740</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1797864795694</updated>
+      <updated>1797864397740</updated>
     </task>
     <servers />
   </component>
