@@ -1,4 +1,4 @@
-import java.util.ArrayList
+import java.util.ArrayList;
 
 public class Andar{
 
@@ -6,6 +6,9 @@ public class Andar{
     private ArrayList<Pessoa> fila;
 
     public Andar(){
-        fila = new ArrayList
+        numero = 0;
+        fila = new ArrayList<Pessoas>;
     }
+
+    
 }
