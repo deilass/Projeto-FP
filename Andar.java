@@ -10,7 +10,11 @@ public class Andar{
         fila = new ArrayList<Pessoa>;
     }
 
-    public Pessoa addPessoa(){
-        
+    public void addFila(Pessoa pessoa){
+        fila.add(pessoa);
+    }
+
+    public void removeFila(Pessoa pessoa){
+        fila.remove(pessoa);
     }
 }
