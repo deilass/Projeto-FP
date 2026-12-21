@@ -22,4 +22,7 @@ public class Pessoa{
     public int getTempoEspera(){
         return tempoEspera;
     }
+    public void incrementarTempoEspera(){
+        tempoEspera++;
+    }
 }
