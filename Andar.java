@@ -6,7 +6,9 @@ public class Andar{
     private ArrayList<Pessoa> fila;
 
     public Andar(){
-        numero = 
+        numero = 0;
         fila = new ArrayList<Pessoas>;
     }
+
+    
 }
