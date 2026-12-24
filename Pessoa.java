@@ -4,11 +4,10 @@ public class Pessoa{
     private int andarDestino;
     private int tempoEspera;
 
-    public Pessoa(int id, int andarOrigem, int andarDestino, int tempoEspera){
+    public Pessoa(int id, int andarOrigem, int andarDestino){
         this.id = id;
         this.andarOrigem = andarOrigem;
         this.andarDestino = andarDestino;
-        this.tempoEspera = 0;
     }
     public int getId(){
     return id;
