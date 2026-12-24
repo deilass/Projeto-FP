@@ -65,8 +65,140 @@ public class Predio{
                     if (podeEmbarcarAqui(e)){
                         e.iniciarEmbarque();
                     }
+                
+                case EMBARCANDO:
+                    Andar atual = andares.get(e.getAndarAtual());
+                    ArrayList<Pessoa> embarque = new ArrayList<>();
+
+                    for (Pessoa p : atual.getFila()){
+                        if(embarque.size() + e.getPassageiros().size() >= 6){
+                            break;
+                        }
+                        if (e.serve(p.getAndarDestino())){
+                            embarque.add(p);
+                        }
+                    }
+
+                    for(Pessoa p : embarque){
+                        atual.getFila().remove(p);
+                        somaEsperaEmbarque += p.getTempoEspera();
+                        pessoasEmbarcadas++;
+                    }
+
+                    e.embarcar(embarque);
+                
+                case PARADO:
+                    for(Elevador e : elevadores){
+                        if(e.getEstado() != EstadoElevador.PARADO){
+                            continue;
+                        }
+
+                        if(podeEmbarcarAqui(e)){
+                            e.iniciarEmbarque();
+                            continue;
+                        }
+
+                        int destinoPassageiro = destinoMaisProximo(e);
+                        if (destinoPassageiro >= 0){
+                            e.iniciarViagem(destinoPassageiro);
+                            continue;
+                        }
+
+                        if(e.cheio()){
+                            continue;
+                        }
+                        
+                        Andar chamada = filaMaisAntigaCompativel(e);
+                        if(chamada != null){
+                            e.iniciarViagem(chamada.getNumero());
+                        }
+                    }
+                    if (random.nextDouble() < 0.40){
+                        int origem = random.nextInt(11);
+                        int destino = origem == 0 ? 1 + random.nextInt(10) : 0;
+                        criarPedido(origem, destino);
+                    }
             }
         }
     }
 
+    private boolean podeEmbarcarAqui(Elevador e){
+        if(e.cheio() || !e.serve(e.getAndarAtual())){
+            return false;
+        }
+        for (Pessoa p : andares.get(e.getAndarAtual()).getFila()){
+            if(e.serve(p.getAndarDestino())){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int destinoMaisProximo(Elevador e){
+        int melhor = -1;
+        int distancia = Integer.MAX_VALUE;
+
+        for (Pessoa p : e.getPassageiros()){
+            int d = Math.abs(p.getAndarDestino() - e.getAndarAtual());
+            if(d<distancia){
+                distancia = d;
+                melhor = p.getAndarDestino();
+            }
+        }
+        return melhor;
+    }
+
+    private Andar filaMaisAntigaCompativel(Elevador e){
+        Andar melhor = null;
+        int espera = -1;
+        for(Andar a : andares){
+            if (!e.serve(a.getNumero())){
+                continue;
+            }
+            for (Pessoa p : a.getFila()){
+                if(e.serve(p.getAndarDestino()) && (p.getTempoEspera() > espera || (p.getTempoEspera() == espera && (melhor == null || a.getNumero() < melhor.getNumero())))){
+                    melhor = a;
+                    espera = p.getTempoEspera();
+                }
+            }
+        }
+        return melhor;
+    }
+
+void mostrarEstado() {
+        System.out.println("\nRELOGIO = " + relogio);
+
+        for (Elevador e : elevadores) {
+            System.out.println(
+                    "Elevador " + e.getId()
+                            + " | andar " + e.getAndarAtual()
+                            + " | " + e.getEstado()
+                            + " | passageiros " + e.getPassageiros()
+            );
+        }
+
+        for (Andar a : andares) {
+            System.out.println("Fila andar " + a.getNumero() + ": " + a.getFila());
+        }
+    }
+
+    private void mostrarEstatisticas() {
+        int emEspera = andares.stream()
+                .mapToInt(a -> a.getFila().size())
+                .sum();
+
+        double media = pessoasEmbarcadas == 0
+                ? 0
+                : (double) somaEsperaEmbarque / pessoasEmbarcadas;
+
+        System.out.println("Transportadas: " + transportadas);
+        System.out.println("Atualmente em espera: " + emEspera);
+        System.out.printf("Espera media ate embarque: %.2f ciclos%n", media);
+
+        for (Elevador e : elevadores) {
+            System.out.println(
+                    "Viagens do elevador " + e.getId() + ": " + e.getViagens()
+            );
+        }
+    }
 }
