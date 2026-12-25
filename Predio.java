@@ -88,29 +88,29 @@ public class Predio{
                     e.embarcar(embarque);
                 
                 case PARADO:
-                    for(Elevador e : elevadores){
-                        if(e.getEstado() != EstadoElevador.PARADO){
+                    for(Elevador elevador : elevadores){
+                        if(elevador.getEstado() != EstadoElevador.PARADO){
                             continue;
                         }
 
                         if(podeEmbarcarAqui(e)){
-                            e.iniciarEmbarque();
+                            elevador.iniciarEmbarque();
                             continue;
                         }
 
                         int destinoPassageiro = destinoMaisProximo(e);
                         if (destinoPassageiro >= 0){
-                            e.iniciarViagem(destinoPassageiro);
+                            elevador.iniciarViagem(destinoPassageiro);
                             continue;
                         }
 
-                        if(e.cheio()){
+                        if(elevador.cheio()){
                             continue;
                         }
                         
                         Andar chamada = filaMaisAntigaCompativel(e);
                         if(chamada != null){
-                            e.iniciarViagem(chamada.getNumero());
+                            elevador.iniciarViagem(chamada.getNumero());
                         }
                     }
                     if (random.nextDouble() < 0.40){
@@ -182,7 +182,7 @@ void mostrarEstado() {
         }
     }
 
-    private void mostrarEstatisticas() {
+    public void mostrarEstatisticas() {
         int emEspera = andares.stream()
                 .mapToInt(a -> a.getFila().size())
                 .sum();
@@ -199,6 +199,6 @@ void mostrarEstado() {
             System.out.println(
                     "Viagens do elevador " + e.getId() + ": " + e.getViagens()
             );
-        }
+         }
     }
 }
