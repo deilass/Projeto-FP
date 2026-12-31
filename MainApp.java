@@ -1,9 +1,25 @@
 /*
  * FUNDAMENTOS DE PROGRAMACAO — Simulador de elevadores
- * Grupo: David Miguel Barroso Lucero, Goncalo Cesario Henriques, Goncalo Arsenio Cardim
+*
+ * Grupo: David Miguel Barroso Lucero, Gonçalo Cesário Henriques, Gonçalo Arsénio Cardim
  * Numeros: 2026181894, 2026184112, 2026180871
- * Professora Teórica: Paula Miranda
- * Professor Laboratório: Pedro Mesquita
+ * Professora Teórica: Paula Miranda (TP1)
+ * Professor Laboratório: Pedro Mesquita (PL2)
+ *
+ * Politica de funcionamento dos elevadores:
+ * - O elevador 1 serve os andares 0 a 5.
+ * - O elevador 2 serve o andar 0 e os andares 6 a 10.
+ * - O elevador 3 serve todos os andares, do 0 ao 10.
+ * - Do andar 0, cada pessoa escolhe um destino entre 1 e 10. Dos restantes
+ *   andares, o destino e sempre o andar 0.
+ * - Um elevador parado embarca primeiro pessoas compativeis que estejam no
+ *   andar onde se encontra. Se nao houver, escolhe a fila compativel cuja
+ *   pessoa espera ha mais tempo. Em caso de empate, escolhe o andar menor.
+ * - Os elevadores sao considerados por ordem de ID e levam no maximo seis
+ *   pessoas. Cada ciclo de movimento desloca o elevador um andar.
+ * - Desembarque e embarque ocupam ciclos separados. O tempo de espera aumenta
+ *   uma unidade por ciclo para cada pessoa que continua numa fila.
+ * - Em cada ciclo existe 40% de probabilidade de aparecer uma nova pessoa.
  */
 
 import java.util.Scanner;
