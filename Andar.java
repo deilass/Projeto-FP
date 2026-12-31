@@ -1,45 +1,38 @@
 import java.util.ArrayList;
 
-public class Andar{
+public class Andar {
 
     private int numero;
     private ArrayList<Pessoa> fila;
 
-    public Andar(int numero){
+    public Andar(int numero) {
         this.numero = numero;
         fila = new ArrayList<Pessoa>();
     }
 
-    //adiciona pessoas à fila
-    public void addPessoa(Pessoa pessoa){
+    // Adiciona uma pessoa ao fim da fila.
+    public void addPessoa(Pessoa pessoa) {
         fila.add(pessoa);
     }
 
-    //remove pessoas da fila
-    public void removePessoa(Pessoa pessoa){
+    // Remove uma pessoa da fila.
+    public void removePessoa(Pessoa pessoa) {
         fila.remove(pessoa);
     }
 
-    //indica o número do andar
-    public int getNumero(){
+    public int getNumero() {
         return numero;
     }
 
-    //indica os elementos da fila
-    public ArrayList<Pessoa> getFila(){
+    public ArrayList<Pessoa> getFila() {
         return fila;
     }
 
-    //verifica se a fila está vazia
-    public boolean isFilaEmpty(){
-        if(fila.isEmpty()){
-            return true;
-        }
-        return false;
+    public boolean isFilaEmpty() {
+        return fila.isEmpty();
     }
 
-    //indica a quantidade de pessoas na fila
-    public int getNumeroPessoa(){
+    public int getNumeroPessoa() {
         return fila.size();
     }
 }

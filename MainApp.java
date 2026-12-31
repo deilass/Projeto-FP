@@ -1,7 +1,9 @@
 /*
  * FUNDAMENTOS DE PROGRAMACAO — Simulador de elevadores
- * Grupo: David Miguel Barroso Lucero // Gonçalo Cesário Henriques // Gonçalo Arsénio Cardim
- * Numeros: 2026181894 // 2026184112 // 2026180871
+ * Grupo: David Miguel Barroso Lucero, Goncalo Cesario Henriques, Goncalo Arsenio Cardim
+ * Numeros: 2026181894, 2026184112, 2026180871
+ * Professora Teórica: Paula Miranda
+ * Professor Laboratório: Pedro Mesquita
  */
 
 import java.util.Scanner;

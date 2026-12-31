@@ -2,15 +2,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Elevador {
-    private final int id;
-    private final int capacidade=6;
-    private final ArrayList<Pessoa> passageiros = new ArrayList<>();    
-    private int andarAtual=0;
+
+    private int id;
+    private int capacidade = 6;
+    private ArrayList<Pessoa> passageiros = new ArrayList<Pessoa>();
+
+    private int andarAtual = 0;
     private int viagens;
-    private int alvo=-1;
+    private int alvo = -1;
+
     private EstadoElevador estado = EstadoElevador.PARADO;
 
-    public Elevador(int id){
+    public Elevador(int id) {
         this.id = id;
     }
 
@@ -34,7 +37,7 @@ public class Elevador {
         return passageiros;
     }
 
-     //Indica se este elevador pode servir o andar indicado.
+    // O elevador 1 serve 0-5, o 2 serve 0 e 6-10, e o 3 serve todos.
     public boolean serve(int andar) {
         if (id == 1) {
             return andar >= 0 && andar <= 5;
@@ -47,7 +50,7 @@ public class Elevador {
         return andar >= 0 && andar <= 10;
     }
 
-    public boolean cheio(){
+    public boolean cheio() {
         return passageiros.size() >= capacidade;
     }
 
@@ -61,7 +64,6 @@ public class Elevador {
         return false;
     }
 
-    /** Define para que andar o elevador se deve deslocar. */
     public void iniciarViagem(int destino) {
         alvo = destino;
 
@@ -74,7 +76,7 @@ public class Elevador {
         }
     }
 
-    /** Move o elevador um andar na direção do alvo. */
+    // Move o elevador um andar por ciclo.
     public void avancarMovimento() {
         if (estado == EstadoElevador.SUBINDO) {
             andarAtual++;
@@ -95,7 +97,6 @@ public class Elevador {
         estado = EstadoElevador.EMBARCANDO;
     }
 
-    /** Adiciona passageiros sem ultrapassar a capacidade máxima. */
     public void embarcar(List<Pessoa> pessoas) {
         estado = EstadoElevador.EMBARCANDO;
 
@@ -108,10 +109,9 @@ public class Elevador {
         estado = EstadoElevador.PARADO;
     }
 
-    /** Remove todos os passageiros cujo destino é o andar atual. */
     public List<Pessoa> desembarcar() {
         estado = EstadoElevador.DESEMBARCANDO;
-        ArrayList<Pessoa> pessoasQueSaem = new ArrayList<>();
+        ArrayList<Pessoa> pessoasQueSaem = new ArrayList<Pessoa>();
 
         for (Pessoa pessoa : passageiros) {
             if (pessoa.getAndarDestino() == andarAtual) {
@@ -129,4 +129,3 @@ public class Elevador {
         return pessoasQueSaem;
     }
 }
-
