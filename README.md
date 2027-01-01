@@ -5,7 +5,7 @@ Projeto final da unidade curricular de **Fundamentos de Programação**. O progr
 ## Grupo
 
 - David Miguel Barroso Lucero
-- Gonçalo Cesário Henrique
+- Gonçalo Cesário Henriques
 - Gonçalo Arsénio Cardim 
 
 ## O que o programa faz
